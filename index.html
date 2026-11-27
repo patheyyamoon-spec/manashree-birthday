@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World of Manashree 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#f8a9ca;
+  --light:#ffe0ed;
+  --pale:#fff4f8;
+  --rose:#d95e91;
+  --deep:#a83e70;
+  --white:#fffafd;
+  --text:#70445a;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--pale);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button { font:inherit; cursor:pointer; }
+a { color:inherit; text-decoration:none; }
+
+::selection { background:#f4b6d0; color:#71344f; }
+
+.script { font-family:'Pacifico',cursive; }
+.serif { font-family:'Playfair Display',serif; }
+
+/* FLOATING DECORATIONS */
+
+.floaties {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+  overflow:hidden;
+}
+
+.floaty {
+  position:absolute;
+  bottom:-50px;
+  opacity:.65;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform:translateY(0) rotate(0); opacity:0; }
+  15% { opacity:.65; }
+  to { transform:translateY(-115vh) rotate(40deg); opacity:0; }
+}
+
+/* HERO */
+
+.hero {
+  min-height:100svh;
+  padding:24px;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at 15% 20%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 85% 70%,#fff 0 4px,transparent 5px),
+    linear-gradient(145deg,#fff0f6,#ffd4e6 55%,#f7b5d0);
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:before,.hero:after {
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px solid #fff9;
+  border-radius:50%;
+}
+
+.hero:before { top:-150px; left:-100px; }
+.hero:after { bottom:-170px; right:-100px; }
+
+.hero-card {
+  position:relative;
+  z-index:2;
+  max-width:1000px;
+  width:100%;
+  min-height:610px;
+  border:1px solid #fff;
+  border-radius:25px;
+  background:#fff9;
+  backdrop-filter:blur(10px);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:clamp(25px,6vw,75px);
+  gap:30px;
+  box-shadow:0 25px 80px #b85a7d20;
+}
+
+.hero-copy { text-align:center; }
+
+.pill {
+  display:inline-block;
+  background:#fff;
+  border:1px solid #f3c3d7;
+  padding:9px 17px;
+  border-radius:50px;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--deep);
+  margin-bottom:27px;
+}
+
+.hero h1 {
+  font:clamp(58px,9vw,105px)/1.05 'Playfair Display',serif;
+  color:#9e456c;
+  letter-spacing:-3px;
+}
+
+.hero h1 span {
+  display:block;
+  font:clamp(42px,6vw,65px) 'Pacifico',cursive;
+  color:#dc78a4;
+  letter-spacing:0;
+  margin-top:8px;
+}
+
+.hero-copy p {
+  font:italic 18px/1.8 'Playfair Display',serif;
+  color:#95647a;
+  max-width:350px;
+  margin:24px auto;
+}
+
+.hero-art {
+  position:relative;
+  min-height:420px;
+  display:grid;
+  place-items:center;
+}
+
+.cake-scene {
+  width:min(100%,380px);
+  height:390px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#fff8fc,#f8c4db);
+  border-radius:48% 48% 25px 25px;
+  border:8px solid #fff;
+  box-shadow:0 20px 50px #b65e8520;
+  overflow:hidden;
+}
+
+.cake-scene img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
+}
+
+.cake-overlay {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#55243a55,transparent 65%);
+}
+
+.cake-caption {
+  position:absolute;
+  bottom:22px;
+  color:white;
+  font:24px 'Pacifico',cursive;
+  text-shadow:0 2px 8px #4b1d33;
+}
+
+.sticker {
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  font-size:31px;
+  box-shadow:0 8px 25px #9b456c20;
+  animation:bob 3s ease-in-out infinite;
+}
+
+.sticker.one { top:10px; left:0; }
+.sticker.two { bottom:35px; right:-10px; animation-delay:1s; }
+.sticker.three { top:40px; right:0; animation-delay:.5s; }
+
+@keyframes bob {
+  50% { transform:translateY(-12px) rotate(8deg); }
+}
+
+.main-btn {
+  position:relative;
+  border:2px solid #fff;
+  background:linear-gradient(135deg,#e85d98,#c83d7c);
+  color:white;
+  border-radius:50px;
+  padding:19px 34px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  box-shadow:
+    0 8px 0 #a83e70,
+    0 12px 25px #d95e9160;
+  transition:all .3s ease;
+  animation:buttonGlow 2s ease-in-out infinite;
+  cursor:pointer;
+}
+
+.main-btn::after {
+  content:" ✨";
+  display:inline-block;
+  transition:.3s;
+}
+
+.main-btn:hover {
+  transform:translateY(-5px) scale(1.04);
+  background:linear-gradient(135deg,#f47eae,#d83f83);
+  box-shadow:
+    0 12px 0 #a83e70,
+    0 18px 30px #d95e9170;
+}
+
+.main-btn:hover::after {
+  transform:translateX(5px) rotate(15deg);
+}
+
+.main-btn:active {
+  transform:translateY(4px);
+  box-shadow:0 3px 0 #a83e70;
+}
+
+@keyframes buttonGlow {
+  0%,100% {
+    box-shadow:0 8px 0 #a83e70,0 12px 25px #d95e9140;
+  }
+  50% {
+    box-shadow:0 8px 0 #a83e70,0 12px 32px #d95e9190;
+  }
+}
+
+
+/* NAVIGATION */
+
+nav {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(15px,4vw,45px);
+  padding:19px 12px;
+  background:#fffafd;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 4px 20px #8b456010;
+}
+
+nav a {
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:#995b77;
+  font-weight:700;
+}
+
+nav a:hover { color:var(--rose); }
+
+/* GENERAL SECTIONS */
+
+section { padding:100px 7%; }
+
+.section-head {
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 55px;
+}
+
+.eyebrow {
+  color:var(--rose);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:10px;
+  margin-bottom:20px;
+}
+
+.heading {
+  font:clamp(42px,7vw,72px)/1.15 'Playfair Display',serif;
+  color:#984b70;
+}
+
+.subtext {
+  max-width:550px;
+  margin:20px auto 0;
+  font-size:13px;
+  line-height:2;
+  color:#a2768b;
+}
+
+.divider {
+  width:55px;
+  height:2px;
+  background:#e9a1bf;
+  margin:25px auto;
+}
+
+/* SWEET SIXTEEN */
+
+.birthday-section {
+  background:#fffafd;
+  text-align:center;
+  padding-top:110px;
+  padding-bottom:110px;
+}
+
+.sweet-number {
+  font:clamp(100px,20vw,175px)/1 'Playfair Display',serif;
+  color:#e68ab2;
+  text-shadow:5px 8px 0 #fbe0eb;
+  margin:25px 0 10px;
+}
+
+.sweet-label {
+  font:clamp(28px,5vw,43px) 'Pacifico',cursive;
+  color:#b94e7e;
+}
+
+.birthday-date {
+  display:inline-block;
+  margin-top:30px;
+  padding:12px 24px;
+  background:#fff0f6;
+  border:1px solid #f3c2d7;
+  border-radius:50px;
+  color:#a34f75;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* PARTY */
+
+.party { background:#ffe0ed; }
+
+.party-grid {
+  max-width:1050px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:25px;
+}
+
+.party-image {
+  min-height:420px;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 15px 40px #a94d7220;
+}
+
+.party-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  inset:0;
+}
+
+.party-image .image-label {
+  position:absolute;
+  bottom:20px;
+  left:20px;
+  background:#fffdf4e8;
+  padding:12px 18px;
+  border-radius:30px;
+  font:italic 17px 'Playfair Display',serif;
+}
+
+.party-side {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.party-tile {
+  flex:1;
+  border-radius:22px;
+  padding:25px;
+  background:#fff8fb;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  border:1px solid #f2bfd4;
+}
+
+.party-tile .emoji { font-size:40px; margin-bottom:12px; }
+
+.party-tile h3 {
+  font:24px 'Playfair Display',serif;
+  color:#a34f75;
+  margin-bottom:9px;
+}
+
+.party-tile p {
+  font-size:12px;
+  line-height:1.8;
+  color:#a47c8d;
+}
+
+/* GALLERY */
+
+.gallery-section { background:#fffafd; }
+
+.gallery {
+  max-width:1000px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:28px;
+}
+
+.photo-card {
+  padding:12px 12px 22px;
+  background:white;
+  border-radius:8px;
+  box-shadow:0 12px 35px #a84d7018;
+  transition:.4s;
+}
+
+.photo-card:nth-child(odd) { transform:rotate(-1.5deg); }
+.photo-card:nth-child(even) { transform:rotate(1.5deg); }
+
+.photo-card:hover {
+  transform:translateY(-8px) rotate(0);
+}
+
+.photo-card img {
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  border-radius:12px;
+}
+
+.photo-card p {
+  text-align:center;
+  font:italic 17px 'Playfair Display',serif;
+  padding-top:17px;
+  color:#a75a7d;
+}
+
+/* KITTY */
+
+.kitty-section {
+  background:#f9c7dc;
+  text-align:center;
+}
+
+.kitty-box {
+  max-width:700px;
+  margin:auto;
+  background:#fff9fb;
+  padding:50px 25px;
+  border:2px dashed #e9a2c0;
+  border-radius:30px;
+  box-shadow:0 15px 40px #a84d7015;
+}
+
+.kitty-art { font-size:65px; margin:20px; }
+
+.kitty-box p {
+  font:italic 24px/1.7 'Playfair Display',serif;
+  color:#a04f74;
+}
+
+.kitty-box small {
+  display:block;
+  margin-top:22px;
+  letter-spacing:3px;
+  font-size:9px;
+  color:#c17c9a;
+}
+
+/* LETTER SECTION */
+
+.letter-section {
+  background:linear-gradient(145deg,#fff1f7,#ffe0ed,#fff7fa);
+  text-align:center;
+  padding:100px 7%;
+  position:relative;
+  overflow:hidden;
+}
+
+.letter-section::before,
+.letter-section::after {
+  content:"♡";
+  position:absolute;
+  color:#eaa3c2;
+  opacity:.18;
+  font-size:150px;
+  pointer-events:none;
+}
+
+.letter-section::before {
+  top:30px;
+  left:-25px;
+  transform:rotate(-20deg);
+}
+
+.letter-section::after {
+  bottom:20px;
+  right:-25px;
+  transform:rotate(20deg);
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width:min(360px,85vw);
+  height:225px;
+  position:relative;
+  margin:55px auto 30px;
+  cursor:pointer;
+  perspective:1000px;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 18px 22px #b84f7c35);
+  animation:envelopeFloat 3s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.env-body {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  border-radius:12px;
+  background:linear-gradient(145deg,#f9b6d0,#e987b1);
+  border:2px solid #fff9;
+  overflow:hidden;
+}
+
+.env-body::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#fbd0e0,#e99aba);
+  clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%);
+}
+
+/* RIBBON */
+
+.env-ribbon {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 43%,#fff6 43%,#fff9 57%,transparent 57%),
+    linear-gradient(0deg,transparent 42%,#fff5 42%,#fff9 58%,transparent 58%);
+}
+
+/* 3D FLAP */
+
+.env-fold {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  background:linear-gradient(145deg,#ffe0ed,#f4a9c8);
+  clip-path:polygon(0 0,50% 62%,100% 0);
+  transform-origin:top;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+
+/* HEART SEAL */
+
+.env-heart {
+  position:absolute;
+  top:83px;
+  left:50%;
+  transform:translateX(-50%);
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  background:#fffafd;
+  border:2px solid #f9c3d8;
+  border-radius:50%;
+  font-size:31px;
+  z-index:5;
+  box-shadow:0 5px 15px #a83e7025;
+  transition:.4s;
+}
+
+/* BOW */
+
+.env-bow {
+  position:absolute;
+  top:-29px;
+  right:-18px;
+  z-index:6;
+  font-size:45px;
+  filter:drop-shadow(0 3px 4px #a83e7030);
+  animation:bowWiggle 2.5s ease-in-out infinite;
+  pointer-events:none;
+}
+
+/* SPARKLES */
+
+.env-sparkle {
+  position:absolute;
+  z-index:6;
+  color:#fff;
+  font-size:25px;
+  animation:sparkle 2s ease-in-out infinite;
+  pointer-events:none;
+  text-shadow:0 2px 10px #d95e91;
+}
+
+.sparkle-one {
+  top:-20px;
+  left:-20px;
+}
+
+.sparkle-two {
+  bottom:5px;
+  right:-25px;
+  animation-delay:.7s;
+}
+
+.sparkle-three {
+  top:45%;
+  left:-30px;
+  animation-delay:1.2s;
+}
+
+/* ENVELOPE ANIMATIONS */
+
+@keyframes envelopeFloat {
+  0%,100% {
+    transform:translateY(0) rotate(0);
+  }
+  50% {
+    transform:translateY(-9px) rotate(1deg);
+  }
+}
+
+@keyframes bowWiggle {
+  0%,100% {
+    transform:rotate(8deg);
+  }
+  50% {
+    transform:rotate(-8deg) scale(1.08);
+  }
+}
+
+@keyframes sparkle {
+  0%,100% {
+    opacity:.4;
+    transform:scale(.7) rotate(0);
+  }
+  50% {
+    opacity:1;
+    transform:scale(1.25) rotate(25deg);
+  }
+}
+
+/* OPEN ENVELOPE */
+
+.envelope.open {
+  animation:none;
+}
+
+.envelope.open .env-fold {
+  transform:rotateX(180deg);
+}
+
+.envelope.open .env-heart {
+  opacity:0;
+  transform:translateX(-50%) scale(.5);
+}
+
+.envelope.open .env-bow {
+  opacity:0;
+  transition:.4s;
+}
+
+.envelope-hint {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#bd7795;
+  animation:hintPulse 2s ease-in-out infinite;
+  position:relative;
+  z-index:2;
+}
+
+@keyframes hintPulse {
+  0%,100% { opacity:.65; }
+  50% { opacity:1; }
+}
+
+/* HANDWRITTEN LETTER */
+
+.letter {
+  display:none;
+  max-width:720px;
+  margin:35px auto;
+  background:#fff;
+  border:1px solid #f0c6d8;
+  padding:clamp(25px,6vw,60px);
+  text-align:left;
+  border-radius:15px;
+  box-shadow:0 15px 45px #a84d7015;
+  font:15px/2.2 'Playfair Display',serif;
+  white-space:pre-line;
+  position:relative;
+  z-index:2;
+}
+
+.letter.visible {
+  display:block;
+  animation:appear .8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(15px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.signature {
+  font:35px 'Pacifico',cursive;
+  color:#d36f9b;
+}
+
+.letter img {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:5px;
+  filter:sepia(28%) contrast(95%) brightness(103%);
+  border:8px solid #e8d8b9;
+  box-shadow:0 5px 18px rgba(90,60,30,.2);
+}
+
+/* FINALE */
+
+.finale {
+  min-height:85vh;
+  background:linear-gradient(140deg,#e986b2,#f6bad2 55%,#fbdce9);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.finale-card {
+  max-width:750px;
+  padding:45px 25px;
+  position:relative;
+  z-index:2;
+}
+
+.finale .heading { color:#fffafd; }
+.finale .eyebrow { color:#fff6fa; }
+
+.big-cake {
+  font-size:100px;
+  margin:30px 0;
+  animation:bob 3s ease-in-out infinite;
+}
+
+.finale p {
+  max-width:500px;
+  margin:20px auto;
+  color:#fffafd;
+  font-size:14px;
+  line-height:2;
+}
+
+.finale .script {
+  font-size:clamp(35px,7vw,58px);
+  color:white;
+  margin-top:25px;
+}
+
+/* FOOTER */
+
+footer {
+  background:linear-gradient(135deg,#8f345f,#b94e7e,#8f345f);
+  color:#fff;
+  text-align:center;
+  padding:35px 20px;
+  font-size:13px;
+  letter-spacing:1px;
+  line-height:2;
+  box-shadow:0 -8px 25px #a84e7620;
+}
+
+footer strong {
+  display:block;
+  font-family:'Pacifico',cursive;
+  font-size:25px;
+  color:#ffe0ed;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+footer span {
+  display:block;
+  font-size:11px;
+  color:#fff2f7;
+  letter-spacing:2px;
+}
+
+/* CONFETTI */
+
+.confetti {
+  position:fixed;
+  top:-20px;
+  z-index:100;
+  pointer-events:none;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform:translateY(110vh) rotate(700deg);
+    opacity:0;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+  .hero-card {
+    grid-template-columns:1fr;
+    padding:35px 22px;
+    gap:15px;
+  }
+
+  .hero h1 { font-size:67px; }
+  .hero-art { min-height:330px; }
+  .cake-scene { height:310px; }
+
+  nav { gap:15px; }
+  nav a { font-size:8px; letter-spacing:.5px; }
+
+  section { padding:75px 20px; }
+
+  .party-grid { grid-template-columns:1fr; }
+  .party-image { min-height:330px; }
+  .party-side { display:grid; grid-template-columns:1fr 1fr; }
+
+  .gallery { gap:13px; }
+  .photo-card { padding:7px 7px 14px; }
+  .photo-card img { height:230px; }
+  .photo-card p { font-size:13px; }
+
+  .envelope {
+    width:min(330px,85vw);
+    height:205px;
+  }
+
+  .env-heart { top:73px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+.envelope-hint {
+  display:table;
+  margin:20px auto;
+  padding:13px 22px;
+  background:#fff;
+  border:1px solid #edb0ca;
+  border-radius:50px;
+  color:#b34d7b;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  box-shadow:0 5px 18px #b84f7c20;
+  animation:hintPulse 2s ease-in-out infinite;
+}
+
+#letterContent {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#letterContent img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+#letterContent p {
+    overflow-wrap: break-word;
+}
+</style>
+</head>
+
+<body>
+
+<div class="floaties" id="floaties"></div>
+
+<!-- HERO -->
+
+<header class="hero">
+  <div class="hero-card">
+
+    <div class="hero-copy">
+      <div class="pill">🎀 THE MOST SPECIAL DAY 🎀</div>
+
+      <h1>Manashree<span>it's your day!</span></h1>
+
+      <p>
+        A little world filled with sweetness,
+        surprises and all the love you deserve.
+      </p>
+
+      <button class="main-btn" onclick="document.getElementById('birthday').scrollIntoView({behavior:'smooth'})">
+        LET'S CELEBRATE ♡
+      </button>
+    </div>
+
+    <div class="hero-art">
+      <div class="cake-scene">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Birthday cake">
+        <div class="cake-overlay"></div>
+        <div class="cake-caption">Made with love ♡</div>
+      </div>
+
+      <div class="sticker one">🎀</div>
+      <div class="sticker two">🧁</div>
+      <div class="sticker three">♡</div>
+    </div>
+
+  </div>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="#birthday">BIRTHDAY</a>
+  <a href="#party">THE PARTY</a>
+  <a href="#memories">MEMORIES</a>
+  <a href="#letter">YOUR LETTER</a>
+</nav>
+
+<!-- SWEET SIXTEEN -->
+
+<section id="birthday" class="birthday-section">
+  <div class="section-head">
+    <div class="eyebrow">28 November 2026 · Her special day</div>
+    <h2 class="heading">A new chapter begins!</h2>
+
+    <div class="divider"></div>
+
+    <p class="subtext">
+      Sixteen years of smiles, little adventures,
+      unforgettable memories and becoming the
+      wonderful person you are today.
+    </p>
+
+    <div class="sweet-number">16</div>
+    <div class="sweet-label">Sweet Sixteen 🎀</div>
+
+    <div class="birthday-date">28 · NOVEMBER · 2026</div>
+  </div>
+</section>
+
+<!-- PARTY -->
+
+<section id="party" class="party">
+  <div class="section-head">
+    <div class="eyebrow">The celebration begins</div>
+    <h2 class="heading">Cake, candles & confetti!</h2>
+    <p class="subtext">
+      Because one day isn't enough to celebrate someone this special.
+    </p>
+  </div>
+
+  <div class="party-grid">
+
+    <div class="party-image">
+      <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=1200&q=85" alt="Beautiful birthday cake">
+      <div class="image-label">A cake full of sweetness ♡</div>
+    </div>
+
+    <div class="party-side">
+
+      <div class="party-tile">
+        <div class="emoji">🎈</div>
+        <h3>All things pretty</h3>
+        <p>Pink balloons, ribbons and little decorations everywhere.</p>
+      </div>
+
+      <div class="party-tile">
+        <div class="emoji">🕯️</div>
+        <h3>Make a wish</h3>
+        <p>May every little wish find its way to you.</p>
+      </div>
+
+      <div class="party-tile">
+        <div class="emoji">🍓</div>
+        <h3>Extra sweetness</h3>
+        <p>More laughter, more happiness and more beautiful memories.</p>
+      </div>
+
+      <div class="party-tile">
+        <div class="emoji">🎀</div>
+        <h3>Just for you</h3>
+        <p>A celebration as lovely and special as you are.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories" class="gallery-section">
+  <div class="section-head">
+    <div class="eyebrow">A little photo diary</div>
+    <h2 class="heading">The girl of the hour.</h2>
+    <p class="subtext">
+      Four little frames, celebrating one very special person.
+    </p>
+  </div>
+
+  <div class="gallery">
+
+    <div class="photo-card">
+      <img src="images/m1.jpeg" alt="Manashree photo one">
+      <p>♡ Simply beautiful</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/m2.jpeg" alt="Manashree photo two">
+      <p>♡ A little sunshine</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/m3.jpeg" alt="Manashree photo three">
+      <p>♡ Keep sparkling</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="images/m4.jpeg" alt="Manashree photo four">
+      <p>♡ One of a kind</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- KITTY CORNER -->
+
+<section class="kitty-section">
+  <div class="section-head">
+    <div class="eyebrow">A tiny surprise</div>
+    <h2 class="heading">A little kitty corner!</h2>
+  </div>
+
+  <div class="kitty-box">
+    <div class="kitty-art">🐱🎀</div>
+
+    <p>
+      Sending you a little kitty magic,
+      a thousand hugs in spirit,
+      and the sweetest birthday wishes!
+    </p>
+
+    <small>THE CUTEST LITTLE CORNER OF THIS WEBSITE</small>
+  </div>
+</section>
+
+<!-- LETTER -->
+
+<section id="letter" class="letter-section">
+
+  <div class="section-head">
+    <div class="eyebrow">Something from the heart</div>
+    <h2 class="heading">A little letter for you.</h2>
+    <p class="subtext">This one is just for Manashree.</p>
+  </div>
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+
+    <div class="env-body"></div>
+
+    <div class="env-ribbon"></div>
+
+    <div class="env-fold"></div>
+
+    <div class="env-heart">💗</div>
+
+    <div class="env-bow">🎀</div>
+
+    <span class="env-sparkle sparkle-one">✧</span>
+    <span class="env-sparkle sparkle-two">✦</span>
+    <span class="env-sparkle sparkle-three">✧</span>
+
+  </div>
+
+  <p class="envelope-hint">
+    ✧ &nbsp; TAP THE ENVELOPE TO OPEN YOUR SURPRISE &nbsp; ✧
+  </p>
+
+  <div class="letter" id="letterContent">
+    <img src="images/birthday-letter.png" alt="My handwritten birthday letter">
+  </div>
+
+</section>
+
+<!-- FINALE -->
+
+<section class="finale">
+  <div class="finale-card">
+
+    <div class="eyebrow">One last thing...</div>
+
+    <h2 class="heading">
+      You deserve all the happiness in the world.
+    </h2>
+
+    <div class="big-cake">🎂</div>
+
+    <p>
+      May your new year be filled with magical moments,
+      wonderful people, exciting adventures and
+      countless reasons to smile.
+    </p>
+
+    <div class="script">Happy Birthday, Manashree! 🎀</div>
+
+    <button class="main-btn" onclick="celebrate()">
+      ONE MORE SURPRISE ♡
+    </button>
+
+  </div>
+</section>
+
+<footer>
+  <strong>Designed with love by Patheyya ♡</strong>
+<span>A little something made especially for Manashree 🎀</span>
+Made with countless smiles, just for your special day ✨ 28 NOVEMBER 2026
+</footer>
+
+<script>
+
+/* FLOATING DECORATIONS */
+
+const floaties = document.getElementById('floaties');
+const decorations = ['♡','🎀','✧','🌸','୨୧'];
+
+for(let i=0;i<16;i++){
+  const item = document.createElement('span');
+  item.className='floaty';
+  item.textContent=decorations[i%decorations.length];
+  item.style.left=Math.random()*100+'%';
+  item.style.animationDuration=(9+Math.random()*10)+'s';
+  item.style.animationDelay=(-Math.random()*15)+'s';
+  item.style.fontSize=(14+Math.random()*14)+'px';
+  floaties.appendChild(item);
+}
+
+/* LETTER OPENING */
+
+function openLetter(){
+
+  const envelope=document.getElementById('envelope');
+  const letter=document.getElementById('letterContent');
+
+  if(letter.classList.contains('visible')) return;
+
+  envelope.classList.add('open');
+
+  setTimeout(()=>{
+    letter.classList.add('visible');
+    letter.scrollIntoView({
+      behavior:'smooth',
+      block:'center'
+    });
+  },600);
+
+}
+
+/* CONFETTI CELEBRATION */
+
+function celebrate(){
+
+  const pieces=['🎀','💗','✨','🌸','♡','🎉','💕'];
+
+  for(let i=0;i<65;i++){
+
+    const piece=document.createElement('span');
+
+    piece.className='confetti';
+
+    piece.textContent=pieces[
+      Math.floor(Math.random()*pieces.length)
+    ];
+
+    piece.style.left=Math.random()*100+'vw';
+    piece.style.fontSize=(15+Math.random()*18)+'px';
+    piece.style.animationDuration=(2+Math.random()*3)+'s';
+
+    document.body.appendChild(piece);
+
+    setTimeout(()=>piece.remove(),5500);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
